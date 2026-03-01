@@ -8,6 +8,8 @@ import { AppComponent } from './app.component';
 import { JwtInterceptor } from './auth/jwt.interceptor';
 import { ReactiveFormsModule } from '@angular/forms';
 import { FormsModule } from '@angular/forms';
+import { ReaderModule } from './reader/reader.module';
+
 
 
 // app.module.ts
@@ -53,7 +55,8 @@ import { SuscripcionInterceptor } from './suscripciones/suscripcion.interceptor'
     HttpClientModule,
     ReactiveFormsModule,
     FormsModule,
-    CategoriaModule
+    CategoriaModule,
+    ReaderModule
   ],
   providers: [
     provideClientHydration(),

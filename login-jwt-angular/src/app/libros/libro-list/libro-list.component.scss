@@ -262,3 +262,32 @@
   to { transform: translateY(0); opacity: 1 }
 }
 
+.card-actions {
+  margin-top: 15px;
+  display: flex;
+  gap: 8px;
+  
+  .btn-favorite {
+    background: rgba(233, 30, 99, 0.2);
+    border: 1px solid #e91e63;
+    color: #e91e63;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    
+    &:hover {
+      background: #e91e63;
+      color: white;
+      transform: scale(1.1);
+    }
+    
+    i {
+      font-size: 1rem;
+    }
+  }
+}

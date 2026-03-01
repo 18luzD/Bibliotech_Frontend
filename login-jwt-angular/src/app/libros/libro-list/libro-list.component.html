@@ -67,6 +67,25 @@
 
   </div>
 
+<!-- En la card de cada libro, actualizar card-actions -->
+</div>
+<div class="card-actions">
+  <button class="btn-read" (click)="leer(libro)">
+    <i class="bi bi-book"></i> Leer
+  </button>
+  <button class="btn-favorite" (click)="agregarFavorito(libro.id!)">
+    <i class="bi bi-heart"></i>
+  </button>
+  <button *ngIf="puedeEditar()"
+          class="btn-edit"
+          (click)="editar(libro)">
+    Editar
+  </button>
+  <button *ngIf="puedeEditar()"
+          class="btn-delete"
+          (click)="eliminar(libro.id)">
+    Eliminar
+  </button>
 </div>
 
 <!-- MODAL -->

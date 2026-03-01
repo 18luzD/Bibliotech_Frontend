@@ -14,6 +14,9 @@ import { UsuariosComponent } from './admin/usuarios/usuarios.component';
 import { DashboardComponent } from './admin/dashboard/dashboard.component';
 import { adminGuard } from './admin/admin.guard';
 
+import { HistorialComponent } from './reader/historial/historial.component';
+import { FavoritosComponent } from './reader/favoritos/favoritos.component';
+
 
 
 const routes: Routes = [
@@ -34,6 +37,16 @@ const routes: Routes = [
       { path: 'perfil', component: PerfilComponent },
       
       {
+        path: 'historial',
+        component: HistorialComponent
+      },
+      {
+        path: 'favoritos',
+        component: FavoritosComponent
+      },
+      
+      {
+    
   path: 'admin',
   canActivate: [adminGuard], //  PROTECCIÓN ADMIN
   children: [

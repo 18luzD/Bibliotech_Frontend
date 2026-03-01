@@ -1,0 +1,239 @@
+.favoritos-container {
+  padding: 100px 5% 40px;
+  color: white;
+  min-height: 100vh;
+}
+
+.favoritos-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  
+  h2 {
+    font-weight: 700;
+    font-size: 2rem;
+  }
+}
+
+.btn-refresh {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.3s;
+  
+  &:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.2);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  
+  i {
+    margin-right: 8px;
+  }
+}
+
+// Loading & Error (mismo estilo que historial)
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  
+  .spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid rgba(255, 255, 255, 0.1);
+    border-top-color: #42a5f5;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  p {
+    margin-top: 15px;
+    opacity: 0.7;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-message {
+  background: rgba(244, 67, 54, 0.1);
+  border: 1px solid #f44336;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  
+  i {
+    font-size: 1.5rem;
+    color: #f44336;
+  }
+  
+  p {
+    margin: 0;
+    color: #f44336;
+  }
+}
+
+// Grid (mismo estilo que libro-list)
+.favoritos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+.book-card {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: 0.3s;
+  
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.book-image {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .btn-remove-favorite {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(229, 57, 53, 0.9);
+    border: none;
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    
+    &:hover {
+      background: #c62828;
+      transform: scale(1.1);
+    }
+    
+    i {
+      font-size: 1rem;
+    }
+  }
+}
+
+.book-content {
+  padding: 15px;
+  
+  h5 {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  
+  .author {
+    margin: 0 0 10px;
+    font-size: 0.85rem;
+    opacity: 0.7;
+  }
+  
+  .badge-modern {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    margin-bottom: 15px;
+    
+    &.gratuito {
+      background: #2e7d32;
+    }
+    
+    &.premium {
+      background: #f9a825;
+      color: black;
+    }
+  }
+}
+
+.card-actions {
+  .btn-read {
+    width: 100%;
+    background: linear-gradient(135deg, #42a5f5, #7e57c2);
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(66, 165, 245, 0.4);
+    }
+    
+    i {
+      margin-right: 8px;
+    }
+  }
+}
+
+// Empty state (mismo estilo que historial)
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  
+  i {
+    font-size: 4rem;
+    opacity: 0.3;
+    margin-bottom: 20px;
+  }
+  
+  h3 {
+    margin: 0 0 10px;
+    font-size: 1.5rem;
+  }
+  
+  p {
+    opacity: 0.7;
+    margin: 0 0 30px;
+  }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, #42a5f5, #7e57c2);
+    border: none;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(66, 165, 245, 0.4);
+    }
+  }
+}

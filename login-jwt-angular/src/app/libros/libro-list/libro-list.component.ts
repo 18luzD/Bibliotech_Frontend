@@ -3,12 +3,16 @@ import { LibroService } from '../../libros/libro.service';
 import { Libro } from '../../libros/libro.model';
 import { CategoriaService } from '../../categoria/categoria.service';
 import { AuthService } from '../../auth/auth.service';
+import { ReaderService } from '../reader/reader.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-libro-list',
   templateUrl: './libro-list.component.html',
   styleUrl: './libro-list.component.scss'
 })
+
+
 export class LibroListComponent implements OnInit {
 
   libros: Libro[] = [];
@@ -18,6 +22,7 @@ export class LibroListComponent implements OnInit {
   libroEditId?: number;
   busqueda = '';
 
+  
   
 
   mostrarModal = false;
@@ -39,6 +44,7 @@ onFileChange(event: any, tipo: 'portada' | 'archivo') {
   constructor(
     private libroService: LibroService,
     private categoriaService: CategoriaService,
+    private readerService: ReaderService,  // NUEVO
     public authService: AuthService
   ) {}
 
@@ -164,6 +170,31 @@ onFileChange(event: any, tipo: 'portada' | 'archivo') {
 
 cerrarModal() {
   this.mostrarModal = false;
+}
+
+agregarFavorito(libroId: number): void {
+  this.readerService.agregarFavorito(libroId).subscribe({
+    next: () => {
+      Swal.fire({
+        title: '¡Agregado!',
+        text: 'Libro agregado a favoritos',
+        icon: 'success',
+        timer: 2000,
+        showConfirmButton: false,
+        background: 'rgba(0, 0, 0, 0.85)',
+        color: '#ffffff'
+      });
+    },
+    error: (err) => {
+      Swal.fire({
+        title: 'Error',
+        text: err.error || 'No se pudo agregar a favoritos',
+        icon: 'error',
+        background: 'rgba(0, 0, 0, 0.85)',
+        color: '#ffffff'
+      });
+    }
+  });
 }
   
 }

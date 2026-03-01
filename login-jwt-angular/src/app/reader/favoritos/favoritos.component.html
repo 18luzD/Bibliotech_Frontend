@@ -1,0 +1,55 @@
+<div class="favoritos-container">
+  <div class="favoritos-header">
+    <h2>❤️ Mis Favoritos</h2>
+    <button class="btn-refresh" (click)="cargarFavoritos()" [disabled]="loading">
+      <i class="bi bi-arrow-clockwise"></i> Actualizar
+    </button>
+  </div>
+  
+  <!-- Loading -->
+  <div class="loading" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Cargando favoritos...</p>
+  </div>
+  
+  <!-- Error -->
+  <div class="error-message" *ngIf="error && !loading">
+    <i class="bi bi-exclamation-triangle"></i>
+    <p>{{ error }}</p>
+  </div>
+  
+  <!-- Grid de favoritos -->
+  <div class="favoritos-grid" *ngIf="!loading && favoritos.length > 0">
+    <div class="book-card" *ngFor="let fav of favoritos">
+      <div class="book-image">
+        <img [src]="fav.portadaUrl ? 'http://localhost:8087' + fav.portadaUrl : 'assets/no-cover.png'" 
+             [alt]="fav.tituloLibro">
+        <button class="btn-remove-favorite" 
+                (click)="eliminarDeFavoritos(fav.id!, fav.tituloLibro)"
+                title="Quitar de favoritos">
+          <i class="bi bi-heart-fill"></i>
+        </button>
+      </div>
+      <div class="book-content">
+        <h5>{{ fav.tituloLibro }}</h5>
+        <p class="author">✍️ {{ fav.autorLibro }}</p>
+        <span class="badge-modern" [ngClass]="fav.tipoLibro?.toLowerCase()">
+          {{ fav.tipoLibro }}
+        </span>
+        <div class="card-actions">
+          <button class="btn-read" (click)="leerLibro(fav.libroId)">
+            <i class="bi bi-book"></i> Leer
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Sin favoritos -->
+  <div class="empty-state" *ngIf="!loading && favoritos.length === 0">
+    <i class="bi bi-heart"></i>
+    <h3>No tienes libros favoritos aún</h3>
+    <p>Explora el catálogo y agrega libros a tus favoritos</p>
+    <button class="btn-primary" routerLink="/libros">Ver Catálogo</button>
+  </div>
+</div>

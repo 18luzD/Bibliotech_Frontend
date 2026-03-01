@@ -22,9 +22,11 @@
         <a routerLink="/categorias" routerLinkActive="active">Categorías</a>
       </ng-container>
 
-      <!-- READER -->
+      <!-- READER (ACTUALIZADO) -->
       <ng-container *ngIf="usuario.role === 'READER'">
         <a routerLink="/libros" routerLinkActive="active">Catálogo</a>
+        <a routerLink="/historial" routerLinkActive="active">Historial</a>
+        <a routerLink="/favoritos" routerLinkActive="active">Favoritos</a>
         <a routerLink="/suscripciones" routerLinkActive="active">Suscripción</a>
       </ng-container>
 
